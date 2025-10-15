@@ -15,7 +15,9 @@ def generate_random_values():
     return wind, current, wave_height
 
 # Load the existing CSV file with latitudes and longitudes
-input_csv = r"C:/g2/sih/ocean_points.csv"
+import os
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+input_csv = os.path.join(BASE_DIR, "ocean_points.csv")
 df = pd.read_csv(input_csv)
 
 # Create a new DataFrame to store updated data
@@ -53,6 +55,6 @@ def save_to_csv(df, file_name):
 if __name__ == "__main__":
     while True:
         update_values(df_updated)
-        save_to_csv(df_updated, r"C:\g2\updated_coordinates.csv")
+        save_to_csv(df_updated, os.path.join(BASE_DIR, "updated_coordinates.csv"))
         print("Updated CSV file with new values.")
         time.sleep(3)  

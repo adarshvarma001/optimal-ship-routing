@@ -7,7 +7,7 @@ import time
 import webbrowser
 import os
 
-BASE_DIR = r"C:\g2\sih"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # Function to safely load the CSV file
 def load_csv_safe(filepath):
